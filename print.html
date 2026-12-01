@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-abc2c06b.js";
+            window.path_to_searchindex_js = "searchindex-2d531746.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-4ecb98e0.js"></script>
+        <script src="toc-0c8719d5.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -617,6 +617,27 @@
 </tbody>
 </table>
 </div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261201"><a class="header" href="#20261201">20261201</a></h1>
+<h3 id="1-aiboxstrata-uncensor"><a class="header" href="#1-aiboxstrata-uncensor">1. aibox(strata uncensor)</a></h3>
+<p>Via:</p>
+<pre><code>strata serve --profile /home/dash/models/jimmy31chen/strata-rvn-iq3_s.json
+</code></pre>
+<p>优化:</p>
+<pre><code>strata engine calibrate --profile /home/dash/models/jimmy31chen/strata-rvn-iq3_s.json --measure --exclusive --out /tmp/strata-calib-report.json
+</code></pre>
+<p>看报告：</p>
+<pre><code>strata engine calibrate --review-result /tmp/strata-calib-report.json
+</code></pre>
+<p>应用(会再独占显卡跑一次):</p>
+<pre><code>strata engine calibrate --apply-result /tmp/strata-calib-report.json
+</code></pre>
+<p>应用后，这些参数（PCIe share 0.2、draft floor 0.7、5 workers、默认 expert tier）就会写进你的配置，以后启动模型自动用最快设置。</p>
+<h3 id="2-keystratus"><a class="header" href="#2-keystratus">2. key(stratus)</a></h3>
+<p>via:</p>
+<pre><code>$ strata launch --show-key
+sk-strata-XXXXXXXXXXXXXXXXXXXXXXXX
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="20261127"><a class="header" href="#20261127">20261127</a></h1>
 <h3 id="1-ninfertesla-t4"><a class="header" href="#1-ninfertesla-t4">1. ninfer(tesla t4)</a></h3>
