@@ -1,0 +1,366 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>20261202 - year2025</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-174b4c3b.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-1dabf973.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">year2025</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="20261202"><a class="header" href="#20261202">20261202</a></h1>
+<h3 id="0-morning-works"><a class="header" href="#0-morning-works">0. morning works</a></h3>
+<p>早上起来干了这几件事情：</p>
+<pre><code>1. horse机器bios重置(激活默认集成显卡）
+2. horse机器换bios电池。 
+3. 重新组网, douzhanzhe换到10.171.172.0/24网络。   
+4. 接入8x交换机上最后一个网卡。   
+</code></pre>
+<h3 id="1-free-memory"><a class="header" href="#1-free-memory">1. free memory</a></h3>
+<p>Free reserved memory via:</p>
+<pre><code>打开 /etc/default/grub（建议先备份：sudo cp /etc/default/grub /etc/default/grub.bak），在 GRUB_CMDLINE_LINUX 或 GRUB_CMDLINE_LINUX_DEFAULT 中删除 crashkernel=... 参数。
+Verification: 保存文件后，用 grep crashkernel /etc/default/grub 确认已无残留配置。
+</code></pre>
+<p><code> sudo dmesg | grep -iE "BIOS-e820|usable|reserved"</code>,<br>Comparison of 3 machines:</p>
+<pre><code>项目类别,douzhanzhe 容量（占比）,ai 容量（占比）,aibox 容量（占比）,回收属性说明
+kernel code（内核代码）,"23,925 KB (0.036%)","23,925 KB (0.036%)","22,528 KB (0.034%)",不可回收（内核常驻镜像）
+rodata（只读数据）,"16,720 KB (0.025%)","16,720 KB (0.025%)","13,960 KB (0.021%)",不可回收（内核常驻只读数据）
+init（引导初始化段）,"5,316 KB (0.008%)","5,316 KB (0.008%)","4,992 KB (0.007%)",可回收（引导初始化完成后释放）
+bss（静态未初始化区）,"5,824 KB (0.009%)","5,824 KB (0.009%)","4,720 KB (0.007%)",不可回收（未初始化全局/静态变量区）
+rwdata（读写数据）,"4,962 KB (0.007%)","4,962 KB (0.007%)","4,438 KB (0.007%)",不可回收（内核读写数据段）
+启动早期 reserved 总计,"6,516,904 KB (9.749%)","1,573,280 KB (2.353%)","1,556,340 KB (2.333%)",启动早期 reserved 页框（含可释放/重入及不可回收页）
+cma-reserved,0 KB (0.000%),0 KB (0.000%),0 KB (0.000%),三台均未预留 CMA 池
+</code></pre>
+<p>comparison of 3machines’ <code>bios-e820 </code>:</p>
+<pre><code>e820 区段类型,douzhanzhe 容量（占比）,ai 容量（占比）,aibox 容量（占比）,备注
+reserved / device reserved（0~1MB 低端）,392 KB (0.001%),388 KB (0.001%),388 KB (0.001%),传统低端设备保留区
+reserved / device reserved（中低端段）,"182,156 KB (0.272%)","141,316 KB (0.211%)","36,240 KB (0.054%)",aibox 中低端 reserved 明显更少（约 35.39 MiB）
+ACPI data,"1,160 KB (0.002%)",972 KB (0.001%),"10,564 KB (0.016%)",aibox 的 ACPI data 更大（0xb9def000 - 0xba83cfff）
+ACPI NVS,792 KB (0.001%),"5,336 KB (0.008%)","23,372 KB (0.035%)",固件电源管理保留区，常规不可回收
+reserved / device reserved（MMIO/高位预留）,"279,048 KB (0.417%)","279,048 KB (0.417%)","647,204 KB (0.970%)",aibox 含 0x102e300000 - 0x103fffffff（285 MB）高位 reserved 及多段 0xf0000000 等设备保留
+gap（地址空洞）,"3,341,304 KB (4.999%)","2,959,360 KB (4.427%)",0 KB (0.000%),本次粘贴的 aibox 日志里无 gap 行，地址段更紧凑
+</code></pre>
+<p>aibox(gpu vram):</p>
+<pre><code>sudo cat /sys/class/drm/card*/device/mem_info_vram_used /sys/class/drm/card*/device/mem_info_gtt_used 2&gt;/dev/null
+
+25780224
+12832768
+</code></pre>
+<p>ai(i915 uhd730):</p>
+<pre><code>$ sudo cat /sys/kernel/debug/dri/0000:00:02.0/i915_gem_objects
+576 shrinkable [0 free] objects, 148054016 bytes
+system: total:0x0000000fa3fb9000 bytes
+stolen-system: total:0x0000000000000000 bytes
+
+Intel UHD Graphics 730（0000:00:02.0）当前占用的内存很少：
+
+当前 GEM 对象总占用：148,054,016 字节，约 141.19 MiB（共 576 个 shrinkable 对象，均已分配且无空闲对象）。
+
+固件预留显存（stolen-system）：0x0000000000000000（0 字节），说明 i915 当前未从 stolen-system 节点报告占用任何预留显存。
+
+system 内存池上限/累计统计（0x0000000fa3fb9000）：换算为十进制是 4,198,215,680 字节，约 4,003.73 MiB（约 3.91 GiB）；这代表 i915 驱动可用/跟踪的系统内存池规模上限，而不是此刻已经实际扣掉的系统内存。
+</code></pre>
+<p>View gem framebuffer:</p>
+<pre><code>dash@ai:~$ sudo cat /sys/kernel/debug/dri/0000:00:02.0/i915_gem_framebuffer
+fbcon size: 1920 x 1080, depth 24, 32 bpp, modifier 0x0, refcount 1, obj ffff8a91da044280:         8100KiB 01 00  UC (ggtt offset: 00aa2000, size: 007e9000, pages: 4K, normal) (pinned x 1) (fb)
+user size: 1920 x 1080, depth 24, 32 bpp, modifier 0x100000000000001, refcount 1, obj ffff8a91d8e3bdc0: X       8192KiB 3e 02  UC dirty (ggtt offset: 01a74000, size: 00807000, pages: 4K, normal) (ppgtt offset: fffeff400000, size: 00800000, pages: 2M) (pinned x 0) (fb)
+user size: 256 x 256, depth 32, 32 bpp, modifier 0x0, refcount 2, obj ffff8a9285701c80:          256KiB 01 00  UC dirty (ggtt offset: 00002000, size: 00040000, pages: 4K, normal) (pinned x 1) (fb)
+</code></pre>
+<p>Detailed explainalation:</p>
+<pre><code>帧缓冲类型与尺寸,色深 / 位深,对象地址与状态,大小（KiB / MiB）,占 GEM 总量比（141.19 MiB）,映射与页面信息
+fbcon1920 x 1080,depth 2432 bpp,ffff8a91da044280refcount 1，pinned x 1，UC,"8,100 KiB(7.91 MiB)",5.60%,"ggtt offset: 00aa2000，size: 007e9000（8,163,328 B），4K 页，normal"
+user1920 x 1080,depth 2432 bpp,ffff8a91d8e3bdc0refcount 1，pinned x 0，X，UC dirty,"8,192 KiB(8.00 MiB)",5.67%,"ggtt offset: 01a74000，size: 00807000（8,417,280 B），4K 页；另含 ppgtt offset: fffeff400000，size: 00800000（8 MiB），2M 页"
+user256 x 256,depth 3232 bpp,ffff8a9285701c80refcount 2，pinned x 1，UC dirty,256 KiB(0.25 MiB),0.18%,"ggtt offset: 00002000，size: 00040000（262,144 B），4K 页，normal（常见于光标/小尺寸合成缓冲）"
+3 个帧缓冲合计,—,—,"16,544 KiB(16.16 MiB)",11.44%,其余 125.03 MiB（88.56%）由其余 573 个 GEM 对象占用
+</code></pre>
+<h3 id="2-gem"><a class="header" href="#2-gem">2. GEM</a></h3>
+<p>Explanation:</p>
+<pre><code>在 Linux 显卡驱动（比如刚才看到的 Intel i915 / xe 驱动，以及 amdgpu 驱动）里，GEM 是 Graphics Execution Manager（图形执行管理器） 的缩写。
+
+你可以把它通俗地理解为：显卡驱动用来管理“显存小块（缓冲区）”的管家与账本。
+
+1. 为什么需要 GEM？
+显卡和 CPU 在工作时，需要频繁传递大量数据，比如：
+
+桌面画面、窗口图层（Framebuffer / 帧缓冲）
+
+图片、纹理、视频解码后的画面帧
+
+GPU 渲染或计算用到的临时数据块
+
+这些数据在驱动里通常被拆成一个个独立的内存块，称为 GEM 对象（GEM Object）。如果没有统一管理，多个程序同时画图、播视频、跑计算时，内存分配、共享和回收就会乱套。GEM 做的就是把这些缓冲区统一编号、分配、共享和释放。
+
+2. 结合前面看到的输出，GEM 是怎么工作的？
+前面在 ai 那台机器上看到的 /sys/kernel/debug/dri/0000:00:02.0/i915_gem_objects 和 i915_gem_framebuffer，其实就是 GEM 账本里的内容：
+
+576 shrinkable objects, 148054016 bytes：当前共有 576 个由 GEM 管理的缓冲区对象，总共占用了约 141.19 MiB 内存。shrinkable 的意思是“内存紧张时，驱动允许把其中一部分可回收的缓冲页缩减/释放出来”。
+
+帧缓冲（Framebuffer）也是 GEM 对象：比如 1920 x 1080 的桌面缓冲对象，本质上就是一块 GEM 缓冲区，用来存放屏幕上显示出来的像素数据。
+
+3. GEM 占的内存算谁的？
+对于集成显卡（比如 Intel 核显或 AMD 核显）来说，没有独立显存颗粒，GEM 分配出来的这些缓冲区，底层用的就是系统的物理内存（RAM）。
+
+只是它是按需分配、动态变化的：打开图形界面、浏览器、视频或 GPU 任务时，GEM 对象会增多、占用变大；关闭后或内存紧张时，部分可回收对象会被释放或换出。
+
+它不像 BIOS 固定预留那样一开机就把几 GB 死死扣住。
+
+总结一句话
+GEM 就是 Linux 显卡驱动管理“图形缓冲区”的总管家；你看到的 GEM objects 大小，就是当前显卡驱动名下正在使用的图形缓冲内存总量。
+</code></pre>
+<h3 id="3-s-tui-issue"><a class="header" href="#3-s-tui-issue">3. s-tui issue</a></h3>
+<p>Issue:</p>
+<pre><code>test@douzhanzhe:~$ sudo s-tui
+Traceback (most recent call last):
+  File "/usr/bin/s-tui", line 33, in &lt;module&gt;
+    sys.exit(load_entry_point('s-tui==1.3.0', 'console_scripts', 's-tui')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/s_tui/s_tui.py", line 922, in main
+    graph_controller = GraphController(args)
+  File "/usr/lib/python3/dist-packages/s_tui/s_tui.py", line 723, in __init__
+    possible_sources = self._load_config(args.t_thresh)
+  File "/usr/lib/python3/dist-packages/s_tui/s_tui.py", line 656, in _load_config
+    FanSource(),
+    ~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/s_tui/sources/fan_source.py", line 48, in __init__
+    sensors_dict = psutil.sensors_fans()
+  File "/usr/lib/python3/dist-packages/psutil/__init__.py", line 2343, in sensors_fans
+    return _psplatform.sensors_fans()
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/psutil/_pslinux.py", line 1435, in sensors_fans
+    current = int(bcat(base + '_input'))
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+</code></pre>
+<p>Solved via upgrading psutil:</p>
+<pre><code>sudo apt install -y python3-pip
+pip3 install --upgrade psutil --break-system-packages
+</code></pre>
+<h3 id="4-xpu-smi"><a class="header" href="#4-xpu-smi">4. xpu-smi</a></h3>
+<p>Install via:</p>
+<pre><code>sudo add-apt-repository ppa:kobuk-team/intel-graphics
+sudo apt update
+sudo apt install xpu-smi
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="year2025.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="20261201.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="year2025.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="20261201.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2d531746.js";
+            window.path_to_searchindex_js = "searchindex-174b4c3b.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0c8719d5.js"></script>
+        <script src="toc-1dabf973.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -617,6 +617,139 @@
 </tbody>
 </table>
 </div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261202"><a class="header" href="#20261202">20261202</a></h1>
+<h3 id="0-morning-works"><a class="header" href="#0-morning-works">0. morning works</a></h3>
+<p>早上起来干了这几件事情：</p>
+<pre><code>1. horse机器bios重置(激活默认集成显卡）
+2. horse机器换bios电池。 
+3. 重新组网, douzhanzhe换到10.171.172.0/24网络。   
+4. 接入8x交换机上最后一个网卡。   
+</code></pre>
+<h3 id="1-free-memory"><a class="header" href="#1-free-memory">1. free memory</a></h3>
+<p>Free reserved memory via:</p>
+<pre><code>打开 /etc/default/grub（建议先备份：sudo cp /etc/default/grub /etc/default/grub.bak），在 GRUB_CMDLINE_LINUX 或 GRUB_CMDLINE_LINUX_DEFAULT 中删除 crashkernel=... 参数。
+Verification: 保存文件后，用 grep crashkernel /etc/default/grub 确认已无残留配置。
+</code></pre>
+<p><code> sudo dmesg | grep -iE "BIOS-e820|usable|reserved"</code>,<br>Comparison of 3 machines:</p>
+<pre><code>项目类别,douzhanzhe 容量（占比）,ai 容量（占比）,aibox 容量（占比）,回收属性说明
+kernel code（内核代码）,"23,925 KB (0.036%)","23,925 KB (0.036%)","22,528 KB (0.034%)",不可回收（内核常驻镜像）
+rodata（只读数据）,"16,720 KB (0.025%)","16,720 KB (0.025%)","13,960 KB (0.021%)",不可回收（内核常驻只读数据）
+init（引导初始化段）,"5,316 KB (0.008%)","5,316 KB (0.008%)","4,992 KB (0.007%)",可回收（引导初始化完成后释放）
+bss（静态未初始化区）,"5,824 KB (0.009%)","5,824 KB (0.009%)","4,720 KB (0.007%)",不可回收（未初始化全局/静态变量区）
+rwdata（读写数据）,"4,962 KB (0.007%)","4,962 KB (0.007%)","4,438 KB (0.007%)",不可回收（内核读写数据段）
+启动早期 reserved 总计,"6,516,904 KB (9.749%)","1,573,280 KB (2.353%)","1,556,340 KB (2.333%)",启动早期 reserved 页框（含可释放/重入及不可回收页）
+cma-reserved,0 KB (0.000%),0 KB (0.000%),0 KB (0.000%),三台均未预留 CMA 池
+</code></pre>
+<p>comparison of 3machines’ <code>bios-e820 </code>:</p>
+<pre><code>e820 区段类型,douzhanzhe 容量（占比）,ai 容量（占比）,aibox 容量（占比）,备注
+reserved / device reserved（0~1MB 低端）,392 KB (0.001%),388 KB (0.001%),388 KB (0.001%),传统低端设备保留区
+reserved / device reserved（中低端段）,"182,156 KB (0.272%)","141,316 KB (0.211%)","36,240 KB (0.054%)",aibox 中低端 reserved 明显更少（约 35.39 MiB）
+ACPI data,"1,160 KB (0.002%)",972 KB (0.001%),"10,564 KB (0.016%)",aibox 的 ACPI data 更大（0xb9def000 - 0xba83cfff）
+ACPI NVS,792 KB (0.001%),"5,336 KB (0.008%)","23,372 KB (0.035%)",固件电源管理保留区，常规不可回收
+reserved / device reserved（MMIO/高位预留）,"279,048 KB (0.417%)","279,048 KB (0.417%)","647,204 KB (0.970%)",aibox 含 0x102e300000 - 0x103fffffff（285 MB）高位 reserved 及多段 0xf0000000 等设备保留
+gap（地址空洞）,"3,341,304 KB (4.999%)","2,959,360 KB (4.427%)",0 KB (0.000%),本次粘贴的 aibox 日志里无 gap 行，地址段更紧凑
+</code></pre>
+<p>aibox(gpu vram):</p>
+<pre><code>sudo cat /sys/class/drm/card*/device/mem_info_vram_used /sys/class/drm/card*/device/mem_info_gtt_used 2&gt;/dev/null
+
+25780224
+12832768
+</code></pre>
+<p>ai(i915 uhd730):</p>
+<pre><code>$ sudo cat /sys/kernel/debug/dri/0000:00:02.0/i915_gem_objects
+576 shrinkable [0 free] objects, 148054016 bytes
+system: total:0x0000000fa3fb9000 bytes
+stolen-system: total:0x0000000000000000 bytes
+
+Intel UHD Graphics 730（0000:00:02.0）当前占用的内存很少：
+
+当前 GEM 对象总占用：148,054,016 字节，约 141.19 MiB（共 576 个 shrinkable 对象，均已分配且无空闲对象）。
+
+固件预留显存（stolen-system）：0x0000000000000000（0 字节），说明 i915 当前未从 stolen-system 节点报告占用任何预留显存。
+
+system 内存池上限/累计统计（0x0000000fa3fb9000）：换算为十进制是 4,198,215,680 字节，约 4,003.73 MiB（约 3.91 GiB）；这代表 i915 驱动可用/跟踪的系统内存池规模上限，而不是此刻已经实际扣掉的系统内存。
+</code></pre>
+<p>View gem framebuffer:</p>
+<pre><code>dash@ai:~$ sudo cat /sys/kernel/debug/dri/0000:00:02.0/i915_gem_framebuffer
+fbcon size: 1920 x 1080, depth 24, 32 bpp, modifier 0x0, refcount 1, obj ffff8a91da044280:         8100KiB 01 00  UC (ggtt offset: 00aa2000, size: 007e9000, pages: 4K, normal) (pinned x 1) (fb)
+user size: 1920 x 1080, depth 24, 32 bpp, modifier 0x100000000000001, refcount 1, obj ffff8a91d8e3bdc0: X       8192KiB 3e 02  UC dirty (ggtt offset: 01a74000, size: 00807000, pages: 4K, normal) (ppgtt offset: fffeff400000, size: 00800000, pages: 2M) (pinned x 0) (fb)
+user size: 256 x 256, depth 32, 32 bpp, modifier 0x0, refcount 2, obj ffff8a9285701c80:          256KiB 01 00  UC dirty (ggtt offset: 00002000, size: 00040000, pages: 4K, normal) (pinned x 1) (fb)
+</code></pre>
+<p>Detailed explainalation:</p>
+<pre><code>帧缓冲类型与尺寸,色深 / 位深,对象地址与状态,大小（KiB / MiB）,占 GEM 总量比（141.19 MiB）,映射与页面信息
+fbcon1920 x 1080,depth 2432 bpp,ffff8a91da044280refcount 1，pinned x 1，UC,"8,100 KiB(7.91 MiB)",5.60%,"ggtt offset: 00aa2000，size: 007e9000（8,163,328 B），4K 页，normal"
+user1920 x 1080,depth 2432 bpp,ffff8a91d8e3bdc0refcount 1，pinned x 0，X，UC dirty,"8,192 KiB(8.00 MiB)",5.67%,"ggtt offset: 01a74000，size: 00807000（8,417,280 B），4K 页；另含 ppgtt offset: fffeff400000，size: 00800000（8 MiB），2M 页"
+user256 x 256,depth 3232 bpp,ffff8a9285701c80refcount 2，pinned x 1，UC dirty,256 KiB(0.25 MiB),0.18%,"ggtt offset: 00002000，size: 00040000（262,144 B），4K 页，normal（常见于光标/小尺寸合成缓冲）"
+3 个帧缓冲合计,—,—,"16,544 KiB(16.16 MiB)",11.44%,其余 125.03 MiB（88.56%）由其余 573 个 GEM 对象占用
+</code></pre>
+<h3 id="2-gem"><a class="header" href="#2-gem">2. GEM</a></h3>
+<p>Explanation:</p>
+<pre><code>在 Linux 显卡驱动（比如刚才看到的 Intel i915 / xe 驱动，以及 amdgpu 驱动）里，GEM 是 Graphics Execution Manager（图形执行管理器） 的缩写。
+
+你可以把它通俗地理解为：显卡驱动用来管理“显存小块（缓冲区）”的管家与账本。
+
+1. 为什么需要 GEM？
+显卡和 CPU 在工作时，需要频繁传递大量数据，比如：
+
+桌面画面、窗口图层（Framebuffer / 帧缓冲）
+
+图片、纹理、视频解码后的画面帧
+
+GPU 渲染或计算用到的临时数据块
+
+这些数据在驱动里通常被拆成一个个独立的内存块，称为 GEM 对象（GEM Object）。如果没有统一管理，多个程序同时画图、播视频、跑计算时，内存分配、共享和回收就会乱套。GEM 做的就是把这些缓冲区统一编号、分配、共享和释放。
+
+2. 结合前面看到的输出，GEM 是怎么工作的？
+前面在 ai 那台机器上看到的 /sys/kernel/debug/dri/0000:00:02.0/i915_gem_objects 和 i915_gem_framebuffer，其实就是 GEM 账本里的内容：
+
+576 shrinkable objects, 148054016 bytes：当前共有 576 个由 GEM 管理的缓冲区对象，总共占用了约 141.19 MiB 内存。shrinkable 的意思是“内存紧张时，驱动允许把其中一部分可回收的缓冲页缩减/释放出来”。
+
+帧缓冲（Framebuffer）也是 GEM 对象：比如 1920 x 1080 的桌面缓冲对象，本质上就是一块 GEM 缓冲区，用来存放屏幕上显示出来的像素数据。
+
+3. GEM 占的内存算谁的？
+对于集成显卡（比如 Intel 核显或 AMD 核显）来说，没有独立显存颗粒，GEM 分配出来的这些缓冲区，底层用的就是系统的物理内存（RAM）。
+
+只是它是按需分配、动态变化的：打开图形界面、浏览器、视频或 GPU 任务时，GEM 对象会增多、占用变大；关闭后或内存紧张时，部分可回收对象会被释放或换出。
+
+它不像 BIOS 固定预留那样一开机就把几 GB 死死扣住。
+
+总结一句话
+GEM 就是 Linux 显卡驱动管理“图形缓冲区”的总管家；你看到的 GEM objects 大小，就是当前显卡驱动名下正在使用的图形缓冲内存总量。
+</code></pre>
+<h3 id="3-s-tui-issue"><a class="header" href="#3-s-tui-issue">3. s-tui issue</a></h3>
+<p>Issue:</p>
+<pre><code>test@douzhanzhe:~$ sudo s-tui
+Traceback (most recent call last):
+  File "/usr/bin/s-tui", line 33, in &lt;module&gt;
+    sys.exit(load_entry_point('s-tui==1.3.0', 'console_scripts', 's-tui')())
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/s_tui/s_tui.py", line 922, in main
+    graph_controller = GraphController(args)
+  File "/usr/lib/python3/dist-packages/s_tui/s_tui.py", line 723, in __init__
+    possible_sources = self._load_config(args.t_thresh)
+  File "/usr/lib/python3/dist-packages/s_tui/s_tui.py", line 656, in _load_config
+    FanSource(),
+    ~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/s_tui/sources/fan_source.py", line 48, in __init__
+    sensors_dict = psutil.sensors_fans()
+  File "/usr/lib/python3/dist-packages/psutil/__init__.py", line 2343, in sensors_fans
+    return _psplatform.sensors_fans()
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3/dist-packages/psutil/_pslinux.py", line 1435, in sensors_fans
+    current = int(bcat(base + '_input'))
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+</code></pre>
+<p>Solved via upgrading psutil:</p>
+<pre><code>sudo apt install -y python3-pip
+pip3 install --upgrade psutil --break-system-packages
+</code></pre>
+<h3 id="4-xpu-smi"><a class="header" href="#4-xpu-smi">4. xpu-smi</a></h3>
+<p>Install via:</p>
+<pre><code>sudo add-apt-repository ppa:kobuk-team/intel-graphics
+sudo apt update
+sudo apt install xpu-smi
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="20261201"><a class="header" href="#20261201">20261201</a></h1>
 <h3 id="1-aiboxstrata-uncensor"><a class="header" href="#1-aiboxstrata-uncensor">1. aibox(strata uncensor)</a></h3>
