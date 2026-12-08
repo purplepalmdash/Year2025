@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4ec82970.js";
+            window.path_to_searchindex_js = "searchindex-eba3e184.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-b90642d7.js"></script>
+        <script src="toc-c70884b6.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -617,6 +617,51 @@
 </tbody>
 </table>
 </div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261208"><a class="header" href="#20261208">20261208</a></h1>
+<h3 id="1-ebook-reader"><a class="header" href="#1-ebook-reader">1. ebook reader</a></h3>
+<p>via:</p>
+<pre><code>sudo apt install -y foliate
+</code></pre>
+<h3 id="2-nixos-installfrom-mini-iso"><a class="header" href="#2-nixos-installfrom-mini-iso">2. nixos install(from mini iso)</a></h3>
+<p>partition:</p>
+<pre><code>parted /dev/vda -- mklabel gpt
+parted /dev/vda -- mkpart primary 1MiB 2MiB
+parted /dev/vda -- set 1 bios_grub on
+parted /dev/vda -- mkpart primary ext4 2MiB 100%
+mkfs.ext4 -L nixos /dev/vda2
+mount /dev/vda2 /mnt
+nixos-generate-config --root /mnt
+Edit configuration of /mnt/etc/nixos/configuration.nix
+nixos-install --root /mnt --option substituters "https://mirrors.sjtug.sjtu.edu.cn/nix-channels/store"
+</code></pre>
+<p>After reboot:</p>
+<pre><code>Edit the configuration for adding more pkgs, or do some configuration
+For example:
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.test = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    packages = with pkgs; [
+      tree
+    ];
+  };
+  security.sudo = {
+enable= true;
+wheelNeedsPassword = false;
+};
+
+nixos-rebuild switch --option substituters "https://mirrors.sjtug.sjtu.edu.cn/nix-channels/store"
+</code></pre>
+<h3 id="3-strata-transferqwen4"><a class="header" href="#3-strata-transferqwen4">3. strata transfer(qwen4)</a></h3>
+<p>items:</p>
+<pre><code>/home/dash/.local/share/strata/terminal
+/home/dash/.local/share/strata/components/shapes/q4_lite/
+/home/dash/.local/share/strata/Strata-data/packs/qwen4-35b-a3b-ud-q6_k_xl/
+/home/dash/.local/share/strata/Strata-data/models/qwen4-35b-a3b/
+
+
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="20261207"><a class="header" href="#20261207">20261207</a></h1>
 <h3 id="1-strata-models"><a class="header" href="#1-strata-models">1. strata models</a></h3>
