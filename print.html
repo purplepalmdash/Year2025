@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b04f2e75.js";
+            window.path_to_searchindex_js = "searchindex-965d5d1f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-4db77bb3.js"></script>
+        <script src="toc-0df4e961.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -617,6 +617,16 @@
 </tbody>
 </table>
 </div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261218"><a class="header" href="#20261218">20261218</a></h1>
+<h3 id="1-change-machine-id"><a class="header" href="#1-change-machine-id">1. change machine-id</a></h3>
+<p>via:</p>
+<pre><code># 在虚拟机内部执行（或通过 virt-sysprep 处理）
+sudo truncate -s 0 /etc/machine-id
+sudo rm /var/lib/dbus/machine-id
+sudo ln -s /etc/machine-id /var/lib/dbus/machine-id
+
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="20261215"><a class="header" href="#20261215">20261215</a></h1>
 <h3 id="1-cubesandbox"><a class="header" href="#1-cubesandbox">1. cubesandbox</a></h3>
