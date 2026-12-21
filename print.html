@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-965d5d1f.js";
+            window.path_to_searchindex_js = "searchindex-cf011eb5.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0df4e961.js"></script>
+        <script src="toc-c60a1d64.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -617,6 +617,15 @@
 </tbody>
 </table>
 </div>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261221"><a class="header" href="#20261221">20261221</a></h1>
+<h3 id="1-openwrt-alias"><a class="header" href="#1-openwrt-alias">1. openwrt alias</a></h3>
+<p>Changed from ~/.bashrc to ~/.profile, because the default shell is ash in openwrt:</p>
+<pre><code>root@OpenWrt:~# cat ~/.profile 
+alias wakenuc11='wakeonlan -i 10.171.172.255 8xxxxxxxxxxxxx
+alias wakei5home='wakeonlan -i 10.171.172.255 8YYYYYYYYYYYY
+alias wakedouzhanzhe='wakeonlan -i 10.171.172.255 9ZZZZZZZZZZZZZZZ
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="20261218"><a class="header" href="#20261218">20261218</a></h1>
 <h3 id="1-change-machine-id"><a class="header" href="#1-change-machine-id">1. change machine-id</a></h3>
