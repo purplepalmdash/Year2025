@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cf011eb5.js";
+            window.path_to_searchindex_js = "searchindex-dcf9103d.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-c60a1d64.js"></script>
+        <script src="toc-dfa59369.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -645,6 +645,23 @@ apt upgrade -y
 apt install -y docker.io
 curl -sL https://cnb.cool/CubeSandbox/CubeSandbox/-/git/raw/master/deploy/one-click/online-install.sh | MIRROR=cn bash
 </code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261212"><a class="header" href="#20261212">20261212</a></h1>
+<h3 id="1-directly-write-img"><a class="header" href="#1-directly-write-img">1. directly write img</a></h3>
+<p>via:</p>
+<pre><code>zcat batocera-zen3-x86-64-v3-44-20261116.img.gz | sudo dd of=/dev/sdd bs=4M conv=fsync status=progress &amp;&amp; sudo sync
+</code></pre>
+<p>Then img will be written into usb disk.</p>
+<h3 id="2-grub-defaultwindows"><a class="header" href="#2-grub-defaultwindows">2. grub default(windows)</a></h3>
+<p>via:</p>
+<pre><code>$ sudo vim /etc/default/grub
+GRUB_DEFAULT="Windows Boot Manager (on /dev/nvme0n1p1)"
+$ sudo update-grub2
+</code></pre>
+<p>next reboot will boot into windows.</p>
+<h3 id="3-boxsimular"><a class="header" href="#3-boxsimular">3. box(Simular)</a></h3>
+<p>from <code>box.simular.ai</code>:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/2026_12_12_15_53_18_2217x1250.jpg" alt="./images/2026_12_12_15_53_18_2217x1250.jpg"><span class="img-wrapper"><img src="images/2026_12_12_15_53_18_2217x1250.jpg" alt="./images/2026_12_12_15_53_18_2217x1250.jpg"></span></label></p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="20261210"><a class="header" href="#20261210">20261210</a></h1>
 <h3 id="1-rsyncmacos"><a class="header" href="#1-rsyncmacos">1. rsync(macos)</a></h3>
