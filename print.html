@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-dcf9103d.js";
+            window.path_to_searchindex_js = "searchindex-358dd401.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-dfa59369.js"></script>
+        <script src="toc-91b77801.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -618,6 +618,125 @@
 </table>
 </div>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261231"><a class="header" href="#20261231">20261231</a></h1>
+<h3 id="1-things-to-be-done"><a class="header" href="#1-things-to-be-done">1. things to be done</a></h3>
+<ol>
+<li>taotu(Change from cty  -&gt; euler/ubuntu, etc)</li>
+<li>wine printer utilities.</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261230"><a class="header" href="#20261230">20261230</a></h1>
+<h3 id="1-nixbox-files"><a class="header" href="#1-nixbox-files">1. nixbox files</a></h3>
+<p>push nixbox files.</p>
+<pre><code> adb shell mkdir -p /sdcard/Android/data/org.nixbox.beta/files
+ dash~/Code/nixbox 
+ adb push rootfs-full-2026.12.29c.tar.zst /sdcard/Android/data/org.nixbox.beta/files/rootfs.tar.zst
+rootfs-full-2026.12.29c.tar.zst: 1 file pushe...kipped. 93.5 MB/s (323620785 bytes in 3.300s)
+
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261229"><a class="header" href="#20261229">20261229</a></h1>
+<h3 id="1-nix-pkg340"><a class="header" href="#1-nix-pkg340">1. nix pkg(3.4.0)</a></h3>
+<p>via:</p>
+<pre><code> unzstd -c teleagent-3.4.0-x86_64-linux.closure.zst| nix-store --import
+ ls /nix/store | grep -i teleagent | grep '3.4.0'
+ nix flake metadata 'github:purplepalmdash/TeleagentNixpkg/v3.4.0' --json | jq '.locks.nodes.nixpkgs.locked'
+ sudo ip route add default via 192.168.1.33 dev eth0
+ nix build 'github:purplepalmdash/TeleagentNixpkg/v3.4.0#teleagent'  --option substituters "https://mirror.sjtu.edu.cn/nix-channels/store https://cache.nixos.org"
+ sudo ip route del default via 192.168.1.33 dev eth0\n
+ ls -l | grep result
+lrwxrwxrwx 1 dash users          59 12月29日 09:49 result -&gt; /nix/store/8sc6gk0zrawypx74952nsf57mksxrcw5-teleagent-3.4.0
+</code></pre>
+<p>Start via:</p>
+<pre><code> ./result/bin/teleagent&amp;
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261223"><a class="header" href="#20261223">20261223</a></h1>
+<h3 id="1-pat-for-teleagent"><a class="header" href="#1-pat-for-teleagent">1. pat for teleagent</a></h3>
+<p>Via:</p>
+<pre><code> mkdir -p ~/.config/teleagent-github
+ cp ~/.config/pi/github_pat_issue ~/.config/teleagent-github/github.pat
+ chmod 600 ~/.config/teleagent-github/github.pat
+</code></pre>
+<h3 id="2-nix-pkgs"><a class="header" href="#2-nix-pkgs">2. nix pkgs</a></h3>
+<p>Deploy via:</p>
+<pre><code>unzstd -c teleagent-3.3.0-x86_64-linux.closure.zst | nix-store --import
+ls /nix/store | grep -i teleagent
+# 出现：xdamimiabnz3i3zvndf8rx4jxlx77ipm-teleagent-3.3.0
+# 查看 flake 锁定的 nixpkgs revision
+nix flake metadata 'github:purplepalmdash/TeleagentNixpkg/v3.3.0' --json | jq '.locks.nodes.nixpkgs.locked'
+
+# 确认 flake 及其 input 源码的 store 路径
+nix flake archive 'github:purplepalmdash/TeleagentNixpkg/v3.3.0' --dry-run --json | jq
+# nixpkgs: /nix/store/8pzpdfjsqyh9scmnn2irimk7iyfig9sr-source
+# flake:   /nix/store/qcs09v57brwzhmp0lnjqaqmfdkhax8y8-source
+nix build 'github:purplepalmdash/TeleagentNixpkg/v3.3.0#teleagent' \
+  --option substituters "https://mirror.sjtu.edu.cn/nix-channels/store https://cache.nixos.org"
+ls -l | grep result
+# result -&gt; /nix/store/xdamimiabnz3i3zvndf8rx4jxlx77ipm-teleagent-3.3.0
+
+ls -l result/bin/
+./result/bin/teleagent --version
+</code></pre>
+<h3 id="3-multi-port-reverse"><a class="header" href="#3-multi-port-reverse">3. multi-port reverse</a></h3>
+<p>via:</p>
+<pre><code>ssh -p 21322 \
+  -R 0.0.0.0:22222:127.0.0.1:22 \
+  -R 0.0.0.0:15555:127.0.0.1:5556 \
+xxx.xx.xxx.com
+</code></pre>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="20261222"><a class="header" href="#20261222">20261222</a></h1>
+<h3 id="1-free-memory"><a class="header" href="#1-free-memory">1. free memory</a></h3>
+<p>ai machine:</p>
+<pre><code>内存账单：64 GB 去哪了
+48 GB
+大页预留池
+6 MB
+实际被用掉
+9.6 GB
+MemFree
+12.3 GB
+MemAvailable
+项目	占用	说明
+Hugetlb 大页池	49152 MB	启动参数固定预留，进程没用也会显示已占用
+Page cache / 文件缓存	约 3.4 GB	可回收，属于正常缓存
+所有进程匿名内存	约 1.0 GB	最大的单个进程 Xorg 约 190 MB
+Slab / 内核其他	约 0.8 GB	正常水平
+空闲	约 9.6 GB	-
+</code></pre>
+<p>Modification:</p>
+<pre><code> cat /etc/default/grub.d/99-hugepages.cfg 
+#GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT hugepagesz=2M hugepages=24576 default_hugepagesz=2M"
+sudo update-grub2
+</code></pre>
+<p>After reboot:</p>
+<pre><code>               total        used        free      shared  buff/cache   available
+内存：         64063        2676       58551          86        3582       61387
+交换：          2047           0        2047
+</code></pre>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/2026_12_22_08_45_55_770x668.jpg" alt="./images/2026_12_22_08_45_55_770x668.jpg"><span class="img-wrapper"><img src="images/2026_12_22_08_45_55_770x668.jpg" alt="./images/2026_12_22_08_45_55_770x668.jpg"></span></label></p>
+<h3 id="2-lichee-pi-4a-flash"><a class="header" href="#2-lichee-pi-4a-flash">2. lichee pi 4a flash</a></h3>
+<p>Step:</p>
+<pre><code>wget https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/u-boot-with-spl-lpi4a-16g.bin
+wget https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/boot-lpi4a-20260504_080619.ext4.zst
+wget https://fast-mirror.isrc.ac.cn/revyos/extra/images/lpi4a/20260504/root-lpi4a-20260504_080619.ext4.zst
+zstd -d boot-lpi4a-20260504_080619.ext4.zst
+zstd -d root-lpi4a-20260504_080619.ext4.zst
+</code></pre>
+<p>通过 fastboot 刷写到板载 eMMC
+使用 boot 按钮进入 fastboot 模式
+按住 BOOT 按钮，然后连接 USB-C 线（另一端连接 PC）进入 USB 烧录模式。
+使用以下命令刷写镜像</p>
+<pre><code>sudo fastboot devices
+sudo fastboot flash ram u-boot-with-spl-lpi4a-16g.bin
+sudo fastboot reboot
+sudo fastboot flash uboot u-boot-with-spl-lpi4a-16g.bin
+sudo fastboot flash boot boot-lpi4a-20260504_080619.ext4
+sudo fastboot flash root root-lpi4a-20260504_080619.ext4
+</code></pre>
+<p>Default username/passwd is <code>debian/debian</code></p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="20261221"><a class="header" href="#20261221">20261221</a></h1>
 <h3 id="1-openwrt-alias"><a class="header" href="#1-openwrt-alias">1. openwrt alias</a></h3>
 <p>Changed from ~/.bashrc to ~/.profile, because the default shell is ash in openwrt:</p>
@@ -801,7 +920,7 @@ nixos-rebuild switch --option substituters "https://mirrors.sjtug.sjtu.edu.cn/ni
 3. 重新组网, douzhanzhe换到10.171.172.0/24网络。   
 4. 接入8x交换机上最后一个网卡。   
 </code></pre>
-<h3 id="1-free-memory"><a class="header" href="#1-free-memory">1. free memory</a></h3>
+<h3 id="1-free-memory-1"><a class="header" href="#1-free-memory-1">1. free memory</a></h3>
 <p>Free reserved memory via:</p>
 <pre><code>打开 /etc/default/grub（建议先备份：sudo cp /etc/default/grub /etc/default/grub.bak），在 GRUB_CMDLINE_LINUX 或 GRUB_CMDLINE_LINUX_DEFAULT 中删除 crashkernel=... 参数。
 Verification: 保存文件后，用 grep crashkernel /etc/default/grub 确认已无残留配置。
